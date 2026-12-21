@@ -1,5 +1,5 @@
 name: rename
-on: workflow_dispatch
+on: push
 permissions:
   contents: write
 jobs:
@@ -8,8 +8,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          git mv deng-zi-qi-sheng-dan-xiao-cheng-xu.html index.html
-          git config user.name github-actions
-          git config user.email github-actions@github.com
-          git commit -m "Rename to index.html"
-          git push
+          if [ -f deng-zi-qi-sheng-dan-xiao-cheng-xu.html ]; then
+            git mv deng-zi-qi-sheng-dan-xiao-cheng-xu.html index.html
+            git config user.name github-actions
+            git config user.email github-actions@github.com
+            git commit -m "Rename to index.html"
+            git push
+          fi
